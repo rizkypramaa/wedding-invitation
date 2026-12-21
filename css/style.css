@@ -239,7 +239,7 @@ h3,
 
 /* Music Hint */
 .music-hint {
-    font-size: 0.72rem;
+    font-size: 0.80rem;
     color: #f4e5d0;
 }
 
@@ -816,7 +816,7 @@ h3,
     position: fixed;
 
     right: 20px;
-    bottom: 20px;
+    bottom: 100px;
 
     z-index: 1050;
 
