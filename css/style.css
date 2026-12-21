@@ -1,0 +1,2030 @@
+
+
+/* ==================================================
+   01. ROOT VARIABLES
+   MAROON WEDDING THEME
+   ================================================== */
+
+:root {
+
+    /* Background Colors */
+    --cream: #FAF4EF;
+    --paper: #FFFCFA;
+    --beige: #F0E3E3;
+
+    /* Text Colors */
+    --ink: #49363A;
+    --muted: #806D70;
+
+    /* Maroon Accent Colors */
+    --gold: #641F35;
+    --gold-dark: #431523;
+
+    /* Border Colors */
+    --line: #E8D5D7;
+
+    /* Additional Colors */
+    --maroon-light: #8A4358;
+    --dusty-rose: #E8D2D5;
+    --champagne: #B99A68;
+    --white: #FFFFFF;
+}
+
+
+/* ==================================================
+   02. GLOBAL STYLE
+   ================================================== */
+
+/* Box Sizing */
+* {
+    box-sizing: border-box;
+}
+
+/* HTML */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+/* Body */
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+.section-title,
+.person-name {
+    font-family: "Playfair Display", serif;
+}
+
+/* Eyebrow Text */
+.eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    font-weight: 700;
+}
+
+/* Light Gold Text */
+.text-light-gold {
+    color: #e8cfaa !important;
+}
+
+/* Section Spacing */
+.section-pad {
+    padding: 90px 0;
+}
+
+/* Section Background */
+.paper-section {
+    background: var(--paper);
+}
+
+.beige-section {
+    background: var(--beige);
+}
+
+/* Section Title */
+.section-title {
+    font-size: clamp(2rem, 5vw, 3.1rem);
+    font-weight: 500;
+    margin: 10px 0 15px;
+}
+
+/* Section Description */
+.section-desc {
+    max-width: 650px;
+    color: var(--muted);
+    line-height: 1.85;
+    font-size: 0.95rem;
+}
+
+
+/* ==================================================
+   03. BUTTON COMPONENTS
+   ================================================== */
+
+/* Gold Button */
+.btn-gold {
+    background: var(--gold);
+    border: 1px solid var(--gold);
+    color: #fff;
+    transition: 0.25s;
+}
+
+.btn-gold:hover {
+    background: var(--gold-dark);
+    border-color: var(--gold-dark);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Outline Gold Button */
+.btn-outline-gold {
+    border: 1px solid var(--gold);
+    color: var(--gold-dark);
+    padding: 10px 20px;
+}
+
+.btn-outline-gold:hover {
+    background: var(--gold);
+    color: white;
+}
+
+
+/* ==================================================
+   04. OPENING INVITATION
+   ================================================== */
+
+/* Opening Screen */
+.opening-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+
+    display: grid;
+    place-items: center;
+
+    padding: 20px;
+
+    background:
+        url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=90")
+        center / cover;
+}
+
+/* Background Overlay */
+.opening-shade {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        135deg,
+        rgba(35, 35, 29, 0.68),
+        rgba(35, 35, 29, 0.34)
+    );
+}
+
+/* Opening Content */
+.opening-content {
+    position: relative;
+
+    width: min(520px, 100%);
+
+    padding: 42px 24px;
+
+    color: #fff;
+
+    border: 1px solid #ffffff8c;
+
+    background: #2b2a2430;
+
+    backdrop-filter: blur(4px);
+}
+
+/* Couple Monogram */
+.monogram {
+    font: 1.5rem "Playfair Display", serif;
+    letter-spacing: 0.18em;
+    margin: 16px 0;
+}
+
+.monogram span,
+.script-brand span {
+    color: #e6c99b;
+}
+
+/* Opening Couple Names */
+.opening-names {
+    font-size: clamp(2.8rem, 9vw, 5rem);
+    font-weight: 400;
+    line-height: 1.1;
+    margin: 8px 0 14px;
+}
+
+.opening-names em,
+.hero-title em,
+.footer-section h2 em {
+    color: #e6c99b;
+    font-weight: 400;
+}
+
+/* Opening Date */
+.opening-date {
+    letter-spacing: 0.12em;
+}
+
+/* Decorative Ornament */
+.flourish {
+    color: #e6c99b;
+    margin: 20px 0;
+}
+
+/* Opening Description */
+.opening-note {
+    max-width: 350px;
+    margin: 8px auto 0;
+
+    font-size: 0.85rem;
+    line-height: 1.7;
+
+    color: #f4eee5;
+}
+
+/* Music Hint */
+.music-hint {
+    font-size: 0.72rem;
+    color: #f4e5d0;
+}
+
+
+/* ==========================================
+   OPENING GUEST NAME
+========================================== */
+
+.opening-guest-name {
+    font-family: "Playfair Display", serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color:#F7EEE5 ;
+
+    margin: 12px 0 15px;
+
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 576px) {
+    .opening-guest-name {
+        font-size: 1.3rem;
+    }
+}
+
+
+
+/* ==================================================
+   05. NAVIGATION BAR
+   ================================================== */
+
+/* Navbar */
+.wedding-nav {
+    background: #fffdf9ed;
+
+    backdrop-filter: blur(12px);
+
+    box-shadow: 0 3px 18px #3b30200c;
+}
+
+/* Navbar Brand */
+.script-brand {
+    font: italic 1.5rem "Playfair Display", serif;
+    color: var(--ink);
+}
+
+/* Navigation Links */
+.nav-link {
+    font-size: 0.85rem;
+    color: var(--ink);
+}
+
+.nav-link:hover {
+    color: var(--gold-dark);
+}
+
+
+/* ==================================================
+   06. HERO SECTION
+   ================================================== */
+
+/* Hero Background */
+.hero-section {
+    min-height: 100vh;
+
+    display: grid;
+    place-items: center;
+
+    position: relative;
+
+    color: white;
+
+    background:
+        url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=90")
+        center / cover;
+}
+
+/* Hero Overlay */
+.hero-shade {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        180deg,
+        #211f1a55,
+        #211f1a8c
+    );
+}
+
+/* Hero Content */
+.hero-inner {
+    position: relative;
+    padding: 130px 15px 80px;
+}
+
+/* Hero Subtitle */
+.hero-kicker {
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    margin-top: 24px;
+}
+
+/* Hero Couple Names */
+.hero-title {
+    font-size: clamp(4rem, 12vw, 7.8rem);
+    line-height: 0.98;
+    font-weight: 400;
+    margin: 20px 0;
+}
+
+/* Hero Date */
+.hero-date {
+    letter-spacing: 0.1em;
+    font-size: 0.9rem;
+    margin-top: 25px;
+}
+
+/* Scroll Indicator */
+.scroll-cue {
+    display: inline-block;
+
+    margin-top: 70px;
+
+    color: #fff;
+    text-decoration: none;
+
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+
+    opacity: 0.8;
+}
+
+
+/* ==================================================
+   07. COUNTDOWN
+   ================================================== */
+
+/* Countdown Wrapper */
+.countdown-wrap {
+    max-width: 470px;
+
+    padding: 24px;
+
+    background: #f9f5ed;
+
+    border: 1px solid var(--line);
+    border-radius: 18px;
+}
+
+/* Countdown Grid */
+.countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+/* Countdown Item */
+.count-box {
+    padding: 10px 5px;
+    border-right: 1px solid var(--line);
+}
+
+.count-box:last-child {
+    border: 0;
+}
+
+/* Countdown Number */
+.count-box strong {
+    display: block;
+
+    font:
+        500 clamp(1.5rem, 4vw, 2.2rem)
+        "Playfair Display", serif;
+
+    color: var(--gold-dark);
+}
+
+/* Countdown Label */
+.count-box span {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+
+/* ==================================================
+   08. BRIDE & GROOM
+   ================================================== */
+
+/* Portrait Frame */
+.portrait-frame {
+    width: min(250px, 100%);
+    aspect-ratio: 4 / 5;
+
+    margin: 0 auto 22px;
+    padding: 7px;
+
+    border: 1px solid var(--gold);
+
+    border-radius: 150px 150px 8px 8px;
+}
+
+/* Portrait Image */
+.portrait-frame img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 145px 145px 5px 5px;
+}
+
+/* Couple Name */
+.person-name {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+/* Parents Information */
+.person-parent {
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.7;
+}
+
+.person-parent strong {
+    color: var(--ink);
+}
+
+/* Couple Separator */
+.couple-amp {
+    font: italic 3rem "Playfair Display", serif;
+    color: var(--gold);
+}
+
+
+/* ==================================================
+   09. WEDDING EVENT
+   ================================================== */
+
+/* Event Card */
+.event-card {
+    padding: 35px 25px;
+
+    background: var(--paper);
+
+    border: 1px solid var(--line);
+    border-radius: 16px;
+
+    box-shadow: 0 12px 35px #5d49300a;
+}
+
+/* Event Icon */
+.event-icon {
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+/* Event Title */
+.event-card h3 {
+    font-size: 2rem;
+}
+
+/* Event Date */
+.event-date {
+    font-weight: 600;
+    color: var(--gold-dark);
+    margin: 18px 0 8px;
+}
+
+/* Event Time */
+.event-time,
+.event-place {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* Event Location */
+.event-place {
+    margin-bottom: 22px;
+}
+
+
+/* ==================================================
+   10. LOVE STORY TIMELINE
+   ================================================== */
+
+/* Timeline Wrapper */
+.timeline {
+    max-width: 620px;
+
+    border-left: 1px solid var(--gold);
+
+    padding-left: 30px;
+}
+
+/* Timeline Item */
+.timeline-item {
+    position: relative;
+    padding: 0 0 34px 8px;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+/* Timeline Dot */
+.timeline-dot {
+    position: absolute;
+
+    width: 12px;
+    height: 12px;
+
+    border-radius: 50%;
+
+    background: var(--gold);
+
+    left: -37px;
+    top: 4px;
+
+    box-shadow: 0 0 0 5px #b28d5920;
+}
+
+/* Timeline Year */
+.timeline-year {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--gold-dark);
+    font-weight: 700;
+}
+
+/* Timeline Title */
+.timeline-item h3 {
+    font-size: 1.45rem;
+    margin: 5px 0;
+}
+
+/* Timeline Description */
+.timeline-item p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin: 0;
+}
+
+
+/* ==================================================
+   11. GALLERY
+   ================================================== */
+
+/* Gallery Button */
+.gallery-item {
+    width: 100%;
+    height: 280px;
+
+    border: 0;
+    padding: 0;
+
+    overflow: hidden;
+
+    border-radius: 12px;
+    background: #ddd;
+
+    cursor: pointer;
+}
+
+/* Gallery Image */
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.5s;
+}
+
+/* Gallery Hover Effect */
+.gallery-item:hover img {
+    transform: scale(1.07);
+}
+
+
+/* ==================================================
+   12. WEDDING WISHES & RSVP
+   ================================================== */
+
+/* Wishes Form */
+.wish-form {
+    background: var(--cream);
+
+    border: 1px solid var(--line);
+    border-radius: 16px;
+
+    padding: 28px;
+}
+
+/* Form Label */
+.form-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Form Controls */
+.form-control,
+.form-select {
+    padding: 13px 14px;
+
+    border-color: var(--line);
+    border-radius: 8px;
+
+    background-color: #fffdf9;
+}
+
+/* Form Focus */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--gold);
+
+    box-shadow: 0 0 0 0.2rem #b28d5920;
+}
+
+/* Wishes Heading */
+.wishes-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+}
+
+.wishes-heading h3 {
+    font-size: 1.35rem;
+    margin: 0;
+}
+
+.wishes-heading span {
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+/* Wishes List */
+.wish-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+/* Individual Wish */
+.wish-item {
+    padding: 17px;
+
+    background: var(--cream);
+
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+/* Guest Name */
+.wish-item strong {
+    font-family: "Playfair Display", serif;
+    font-size: 1.1rem;
+}
+
+/* Attendance Status */
+.wish-item .attendance {
+    font-size: 0.7rem;
+    color: var(--gold-dark);
+    margin-left: 8px;
+}
+
+/* Guest Message */
+.wish-item p {
+    font-size: 0.88rem;
+    color: var(--muted);
+
+    line-height: 1.7;
+    margin: 8px 0 0;
+
+    white-space: pre-wrap;
+}
+
+
+/* ==================================================
+   13. WEDDING GIFT
+   ================================================== */
+
+/* Gift Card */
+.gift-card {
+    max-width: 420px;
+
+    padding: 30px 20px;
+
+    background: var(--paper);
+
+    border: 1px solid var(--line);
+    border-radius: 16px;
+}
+
+/* Bank Logo */
+.bank-mark {
+    font-weight: 800;
+    font-size: 1.5rem;
+
+    color: #1456a0;
+
+    letter-spacing: 0.08em;
+}
+
+/* Account Number */
+.gift-number {
+    font-size: 1.5rem;
+    letter-spacing: 0.1em;
+    margin: 12px 0 2px;
+}
+
+/* Account Owner */
+.gift-owner {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+
+/* ==================================================
+   14. FOOTER
+   ================================================== */
+
+/* Footer Section */
+.footer-section {
+    background: #34382f;
+    color: #f8f1e8;
+
+    padding: 60px 0;
+}
+
+/* Footer Title */
+.footer-section h2 {
+    font-size: 3rem;
+    font-weight: 400;
+    margin: 12px 0;
+}
+
+/* Footer Description */
+.footer-section p {
+    color: #e4ddcf;
+}
+
+/* Footer Ornament */
+.footer-flower {
+    color: #d9bd91;
+    font-size: 2rem;
+    margin: 18px;
+}
+
+/* Footer Copyright */
+.footer-section small {
+    color: #bdb6a9;
+    font-size: 0.72rem;
+}
+
+
+/* ==================================================
+   15. FLOATING MUSIC PLAYER
+   ================================================== */
+
+/* Music Toggle Button */
+.music-toggle {
+    position: fixed;
+
+    right: 20px;
+    bottom: 20px;
+
+    z-index: 1050;
+
+    width: 52px;
+    height: 52px;
+
+    border: 0;
+    border-radius: 50%;
+
+    background: var(--gold);
+    color: #fff;
+
+    font-size: 1.35rem;
+
+    box-shadow: 0 6px 22px #0002;
+
+    transition: 0.2s;
+}
+
+/* Music Button Hover */
+.music-toggle:hover {
+    transform: scale(1.06);
+}
+
+/* Music Paused State */
+.music-toggle.is-paused {
+    background: #77766e;
+}
+
+
+/* ==================================================
+   16. RESPONSIVE DESIGN
+   ================================================== */
+
+/* Tablet & Mobile */
+@media (max-width: 767.98px) {
+
+    /* Section */
+    .section-pad {
+        padding: 68px 0;
+    }
+
+    /* Hero */
+    .hero-section {
+        min-height: 88vh;
+    }
+
+    .hero-inner {
+        padding-top: 110px;
+    }
+
+    /* Gallery */
+    .gallery-item {
+        height: 190px;
+    }
+
+    /* Opening */
+    .opening-content {
+        padding: 32px 18px;
+    }
+
+    /* Countdown */
+    .countdown-wrap {
+        padding: 18px 10px;
+    }
+
+    /* Couple */
+    .person-name {
+        font-size: 1.8rem;
+    }
+
+    /* Wishes */
+    .wish-form {
+        padding: 20px;
+    }
+
+}
+
+
+/* ==================================================
+   17. ACCESSIBILITY
+   ================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+}
+
+
+/* ==================================================
+   18. MAROON THEME OVERRIDES
+   ================================================== */
+
+/* Opening Invitation */
+.opening-shade {
+    background: linear-gradient(
+        135deg,
+        rgba(53, 15, 30, 0.82),
+        rgba(67, 21, 35, 0.48)
+    );
+}
+
+.opening-content {
+    background: rgba(67, 21, 35, 0.35);
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Decorative Gold Accent */
+.monogram span,
+.script-brand span {
+    color: var(--champagne);
+}
+
+.opening-names em,
+.hero-title em,
+.footer-section h2 em {
+    color: var(--champagne);
+}
+
+.flourish {
+    color: var(--champagne);
+}
+
+/* Navbar */
+.wedding-nav {
+    background: rgba(255, 252, 250, 0.95);
+    box-shadow: 0 3px 18px rgba(67, 21, 35, 0.08);
+}
+
+.script-brand {
+    color: var(--gold-dark);
+}
+
+.nav-link:hover {
+    color: var(--gold);
+}
+
+/* Hero Section */
+.hero-shade {
+    background: linear-gradient(
+        180deg,
+        rgba(67, 21, 35, 0.40),
+        rgba(43, 12, 25, 0.78)
+    );
+}
+
+/* Countdown */
+.countdown-wrap {
+    background: var(--paper);
+    border-color: var(--line);
+}
+
+.count-box strong {
+    color: var(--gold);
+}
+
+/* Bride & Groom */
+.portrait-frame {
+    border-color: var(--gold);
+    background: var(--paper);
+}
+
+.couple-amp {
+    color: var(--gold);
+}
+
+/* Wedding Event */
+.event-card {
+    background: var(--paper);
+    border-color: var(--line);
+    box-shadow: 0 12px 35px rgba(67, 21, 35, 0.06);
+}
+
+.event-icon {
+    color: var(--gold);
+}
+
+/* Love Story */
+.timeline {
+    border-left-color: var(--gold);
+}
+
+.timeline-dot {
+    background: var(--gold);
+    box-shadow: 0 0 0 5px rgba(100, 31, 53, 0.12);
+}
+
+.timeline-year {
+    color: var(--gold);
+}
+
+/* Gallery */
+.gallery-item {
+    background: var(--dusty-rose);
+}
+
+/* Wedding Wishes */
+.wish-form {
+    background: var(--beige);
+    border-color: var(--line);
+}
+
+.form-control,
+.form-select {
+    background-color: var(--paper);
+    border-color: var(--line);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 0.2rem rgba(100, 31, 53, 0.12);
+}
+
+.wish-item {
+    background: var(--paper);
+    border-color: var(--line);
+}
+
+.wish-item .attendance {
+    color: var(--gold);
+}
+
+/* Wedding Gift */
+.gift-card {
+    background: var(--paper);
+    border-color: var(--line);
+}
+
+/* Footer */
+.footer-section {
+    background: #431523;
+    color: var(--cream);
+}
+
+.footer-section p {
+    color: #E8D2D5;
+}
+
+.footer-flower {
+    color: var(--champagne);
+}
+
+/* Floating Music Player */
+.music-toggle {
+    background: var(--gold);
+    color: var(--white);
+}
+
+.music-toggle:hover {
+    background: var(--gold-dark);
+}
+
+.music-toggle.is-paused {
+    background: #806D70;
+}
+
+/* Button Hover */
+.btn-gold:hover {
+    background: var(--gold-dark);
+    border-color: var(--gold-dark);
+}
+
+.btn-outline-gold:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+/* Decorative Text */
+.text-light-gold {
+    color: var(--dusty-rose) !important;
+}
+
+/* Responsive Maroon Theme */
+@media (max-width: 767.98px) {
+
+    .opening-content {
+        background: rgba(67, 21, 35, 0.42);
+    }
+
+    .wedding-nav {
+        background: rgba(255, 252, 250, 0.97);
+    }
+
+}
+
+
+/* ==================================================
+   19. MODERN FLORAL WEDDING DESIGN
+   ================================================== */
+
+/* Floral Theme Variables */
+:root {
+    --floral-maroon: #641F35;
+    --floral-dark: #431523;
+    --floral-rose: #D9AEB7;
+    --floral-pink: #EBD4D8;
+    --floral-ivory: #FAF4EF;
+    --floral-gold: #B99A68;
+}
+
+/* Main Section Decoration */
+.paper-section,
+.beige-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* Keep Content Above Decorations */
+.paper-section > .container,
+.beige-section > .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Floral Watermark */
+.paper-section::before,
+.beige-section::before {
+    content: "❀";
+    position: absolute;
+
+    z-index: 0;
+    pointer-events: none;
+
+    font-family: serif;
+    font-size: clamp(150px, 25vw, 300px);
+
+    color: var(--floral-rose);
+    opacity: 0.12;
+
+    line-height: 1;
+}
+
+/* First Floral Position */
+.paper-section::before {
+    top: -65px;
+    left: -65px;
+}
+
+/* Second Floral Position */
+.beige-section::before {
+    bottom: -80px;
+    right: -65px;
+}
+
+/* Additional Floral Ornament */
+.paper-section::after,
+.beige-section::after {
+    content: "✿";
+
+    position: absolute;
+    z-index: 0;
+
+    font-size: clamp(75px, 12vw, 150px);
+
+    color: var(--floral-gold);
+    opacity: 0.10;
+
+    pointer-events: none;
+}
+
+.paper-section::after {
+    bottom: 15px;
+    right: 25px;
+}
+
+.beige-section::after {
+    top: 15px;
+    left: 25px;
+}
+
+
+/* ==================================================
+   20. OPENING FLORAL DECORATION
+   ================================================== */
+
+.opening-screen {
+    overflow: hidden;
+}
+
+/* Top Floral Ornament */
+.opening-screen::before {
+    content: "❀";
+    position: absolute;
+
+    top: -55px;
+    left: -35px;
+
+    font-size: clamp(150px, 30vw, 280px);
+
+    color: #E8CFD0;
+    opacity: 0.55;
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Bottom Floral Ornament */
+.opening-screen::after {
+    content: "✿";
+
+    position: absolute;
+
+    bottom: -75px;
+    right: -30px;
+
+    font-size: clamp(160px, 28vw, 260px);
+
+    color: var(--floral-gold);
+    opacity: 0.35;
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+
+/* ==================================================
+   21. HERO FLORAL DECORATION
+   ================================================== */
+
+.hero-section {
+    overflow: hidden;
+}
+
+.hero-section::before,
+.hero-section::after {
+    position: absolute;
+
+    z-index: 1;
+    pointer-events: none;
+
+    font-family: serif;
+    color: #F1D8D9;
+    opacity: 0.45;
+}
+
+.hero-section::before {
+    content: "❀";
+    top: 90px;
+    left: 25px;
+    font-size: clamp(100px, 18vw, 190px);
+}
+
+.hero-section::after {
+    content: "✿";
+    bottom: 35px;
+    right: 25px;
+    font-size: clamp(90px, 16vw, 170px);
+}
+
+/* Keep Hero Content Above Floral */
+.hero-section .hero-inner {
+    z-index: 2;
+}
+
+
+/* ==================================================
+   22. BRIDE & GROOM FLORAL FRAME
+   ================================================== */
+
+.portrait-frame {
+    position: relative;
+}
+
+/* Floral Detail */
+.portrait-frame::before {
+    content: "❀";
+
+    position: absolute;
+
+    top: -28px;
+    right: -20px;
+
+    z-index: 2;
+
+    font-size: 48px;
+
+    color: var(--floral-rose);
+    text-shadow: 0 3px 12px #641F3520;
+
+    pointer-events: none;
+}
+
+/* Portrait Hover */
+.portrait-frame img {
+    transition: transform 0.5s ease;
+}
+
+.person-card:hover .portrait-frame img {
+    transform: scale(1.035);
+}
+
+
+/* ==================================================
+   23. WEDDING EVENT FLORAL CARD
+   ================================================== */
+
+.event-card {
+    position: relative;
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Event Card Hover */
+.event-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 18px 40px rgba(67, 21, 35, 0.10);
+}
+
+/* Floral Corner */
+.event-card::after {
+    content: "❀";
+
+    position: absolute;
+
+    bottom: -25px;
+    right: -12px;
+
+    font-size: 100px;
+
+    color: var(--floral-rose);
+    opacity: 0.15;
+
+    pointer-events: none;
+}
+
+
+/* ==================================================
+   24. LOVE STORY FLORAL TIMELINE
+   ================================================== */
+
+.timeline-item {
+    position: relative;
+}
+
+/* Timeline Flower */
+.timeline-dot {
+    border-radius: 50%;
+    outline: 4px solid rgba(217, 174, 183, 0.20);
+}
+
+
+/* ==================================================
+   25. GALLERY MODERN DESIGN
+   ================================================== */
+
+.gallery-item {
+    position: relative;
+
+    border: 3px solid var(--paper);
+
+    box-shadow:
+        0 5px 20px rgba(67, 21, 35, 0.08);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 12px 28px rgba(67, 21, 35, 0.15);
+}
+
+
+/* ==================================================
+   26. WEDDING WISHES FLORAL DESIGN
+   ================================================== */
+
+.wish-form {
+    position: relative;
+
+    box-shadow:
+        0 12px 35px rgba(67, 21, 35, 0.04);
+}
+
+.wish-item {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.wish-item:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 5px 18px rgba(67, 21, 35, 0.06);
+}
+
+
+/* ==========================================
+   WEDDING GIFT RESPONSIVE GRID
+========================================== */
+
+#gift .gift-card {
+    width: 100%;
+    height: 100%;
+    margin: 0 auto;
+
+    padding: 30px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+}
+
+/* Desktop */
+@media (min-width: 768px) {
+    #gift .gift-card {
+        min-height: 230px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 767.98px) {
+    #gift .gift-card {
+        min-height: 210px;
+    }
+}
+
+
+/* ==========================================
+   WEDDING GIFT SHIPPING ADDRESS
+========================================== */
+
+#gift .gift-address-card {
+    width: 100%;
+    min-height: auto;
+
+    padding: 35px 30px;
+
+    margin-top: 5px;
+}
+
+#gift .gift-address-title {
+    font-family: "Playfair Display", serif;
+    color: var(--gold-dark);
+    font-size: 1.5rem;
+
+    margin: 15px 0 10px;
+}
+
+#gift .gift-address-desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+
+    max-width: 550px;
+    margin: 0 auto 20px;
+    line-height: 1.8;
+}
+
+#gift .gift-address-info {
+    background: rgba(185, 154, 104, 0.08);
+
+    border: 1px solid var(--champagne);
+    border-radius: 12px;
+
+    padding: 18px 22px;
+
+    max-width: 550px;
+    width: 100%;
+
+    margin: 0 auto;
+    text-align: left;
+}
+
+#gift .gift-address-info p {
+    color: var(--ink);
+    font-size: 0.9rem;
+    line-height: 1.8;
+
+    margin-bottom: 10px;
+}
+
+#gift .gift-address-info p:last-child {
+    margin-bottom: 0;
+}
+
+#gift .gift-address-info i {
+    color: var(--gold-dark);
+}
+
+@media (max-width: 575.98px) {
+    #gift .gift-address-card {
+        padding: 28px 18px;
+    }
+
+    #gift .gift-address-info {
+        padding: 15px;
+    }
+}
+
+
+
+
+/* ==================================================
+   28. FOOTER FLORAL DECORATION
+   ================================================== */
+
+.footer-section {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Footer Top Flower */
+.footer-section::before {
+    content: "❀";
+
+    position: absolute;
+
+    top: -50px;
+    left: -35px;
+
+    font-size: 180px;
+
+    color: var(--floral-rose);
+    opacity: 0.10;
+
+    pointer-events: none;
+}
+
+/* Footer Bottom Flower */
+.footer-section::after {
+    content: "✿";
+
+    position: absolute;
+
+    bottom: -70px;
+    right: -20px;
+
+    font-size: 190px;
+
+    color: var(--floral-gold);
+    opacity: 0.13;
+
+    pointer-events: none;
+}
+
+/* Footer Content */
+.footer-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* ==================================================
+   29. FLORAL RESPONSIVE DESIGN
+   ================================================== */
+
+@media (max-width: 767.98px) {
+
+    .paper-section::before,
+    .beige-section::before {
+        font-size: 150px;
+        opacity: 0.09;
+    }
+
+    .paper-section::after,
+    .beige-section::after {
+        font-size: 85px;
+        opacity: 0.08;
+    }
+
+    .hero-section::before {
+        top: 100px;
+        left: -25px;
+    }
+
+    .hero-section::after {
+        right: -25px;
+        bottom: 20px;
+    }
+
+    .portrait-frame::before {
+        font-size: 35px;
+        right: -12px;
+        top: -18px;
+    }
+
+    .event-card::after {
+        font-size: 75px;
+    }
+
+    .gallery-item {
+        border-width: 2px;
+    }
+
+    .footer-section::before {
+        font-size: 120px;
+    }
+
+    .footer-section::after {
+        font-size: 130px;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+    .event-card,
+    .gallery-item,
+    .wish-item,
+    .portrait-frame img {
+        transition: none !important;
+    }
+
+}
+
+
+/* ==================================================
+   30. REAL FLORAL IMAGE DECORATION
+   ================================================== */
+
+.opening-screen {
+    position: fixed;
+    isolation: isolate;
+}
+
+/* Top Floral Image */
+.opening-screen .opening-content::before {
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    top: -65px;
+    right: -65px;
+
+    background:
+        url("../assets/images/flower2.png")
+        center / contain no-repeat;
+
+    opacity: 0.9;
+
+    pointer-events: none;
+}
+
+/* Bottom Floral Image */
+.opening-screen .opening-content::after {
+    content: "";
+
+    position: absolute;
+
+    width: 190px;
+    height: 190px;
+
+    bottom: -70px;
+    left: -70px;
+
+    background:
+        url("../assets/images/flower1.png")
+        center / contain no-repeat;
+
+    opacity: 0.9;
+
+    pointer-events: none;
+}
+
+/* Mobile Adjustment */
+@media (max-width: 767.98px) {
+
+    .opening-screen .opening-content::before {
+        width: 120px;
+        height: 120px;
+        top: -45px;
+        right: -35px;
+    }
+
+    .opening-screen .opening-content::after {
+        width: 130px;
+        height: 130px;
+        bottom: -45px;
+        left: -40px;
+    }
+
+} /* PENUTUP MEDIA QUERY MOBILE */
+
+
+
+/* ==========================================
+   31. WEDDING VIDEO SECTION
+========================================== */
+
+
+/* ==========================================
+   WEDDING VIDEO - RESPONSIVE DESKTOP & MOBILE
+========================================== */
+
+.wedding-video-section {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Video Wrapper */
+#wishes .wedding-video-wrapper {
+    width: 280px;
+    height: 498px;
+
+    max-width: 85vw;
+
+    aspect-ratio: 9 / 16;
+
+    position: relative;
+    display: block;
+
+    margin: 40px auto 0 !important;
+    padding: 6px;
+
+    background: var(--paper);
+
+    border: 1px solid var(--champagne);
+    border-radius: 18px;
+
+    box-shadow:
+        0 15px 45px rgba(67, 21, 35, 0.13),
+        0 0 0 6px rgba(185, 154, 104, 0.08);
+
+    overflow: hidden;
+}
+
+/* Video Player */
+#wishes .wedding-video {
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: none !important;
+    max-height: none !important;
+
+    object-fit: cover;
+
+    background: #1c1015;
+
+    border-radius: 12px;
+}
+
+/* Video Caption */
+#wishes .video-caption {
+    margin-top: 25px !important;
+    color: var(--gold-dark);
+}
+
+#wishes .video-caption p {
+    font-family: "Playfair Display", serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    margin-top: 8px;
+}
+
+#wishes .video-caption small {
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+}
+
+#wishes .video-ornament {
+    color: var(--champagne);
+    font-size: 1.5rem;
+}
+
+/* Desktop */
+@media (min-width: 768px) {
+    #wishes .wedding-video-wrapper {
+        width: 280px;
+        height: 498px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 767.98px) {
+    #wishes .wedding-video-wrapper {
+        width: 280px;
+        height: 498px;
+        max-width: 85vw;
+    }
+}
+
+/* ==========================================
+   32. WEDDING VIDEO - RESPONSIVE ALL DEVICES
+========================================== */
+
+.wedding-video-section {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Video Container */
+.wedding-video-wrapper {
+    position: relative;
+
+    /* Ukuran konsisten pada desktop dan mobile */
+    width: 320px;
+    max-width: 85vw;
+
+    aspect-ratio: 9 / 16;
+    height: auto;
+
+    margin: 40px auto 0;
+    padding: 7px;
+
+    background: var(--paper);
+    border: 1px solid var(--champagne);
+    border-radius: 20px;
+
+    box-shadow:
+        0 15px 45px rgba(67, 21, 35, 0.13),
+        0 0 0 6px rgba(185, 154, 104, 0.08);
+
+    overflow: hidden;
+}
+
+/* Video Element */
+.wedding-video {
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    aspect-ratio: 9 / 16;
+
+    object-fit: cover;
+
+    background: #1c1015;
+    border-radius: 14px;
+}
+
+/* Video Caption */
+.video-caption {
+    color: var(--gold-dark);
+    margin-top: 25px;
+}
+
+.video-caption p {
+    font-family: "Playfair Display", serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    margin-top: 8px;
+}
+
+.video-caption small {
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+}
+
+.video-ornament {
+    color: var(--champagne);
+    font-size: 1.5rem;
+}
+
+/* Desktop */
+@media (min-width: 992px) {
+    .wedding-video-wrapper {
+        width: 320px;
+        max-width: 320px;
+    }
+}
+
+/* Tablet */
+@media (min-width: 576px) and (max-width: 991.98px) {
+    .wedding-video-wrapper {
+        width: 300px;
+        max-width: 75vw;
+    }
+}
+
+
+/* ==========================================
+   WEDDING VIDEO - RESPONSIVE FIX
+========================================== */
+
+/* Section */
+.wedding-video-section {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Video Wrapper */
+#wishes .wedding-video-wrapper {
+    width: 320px !important;
+    height: 568px !important;
+
+    max-width: 85vw;
+
+    aspect-ratio: 9 / 16;
+
+    margin: 40px auto 0 !important;
+    padding: 7px;
+
+    position: relative;
+    display: block;
+
+    background: var(--paper);
+
+    border: 1px solid var(--champagne);
+    border-radius: 20px;
+
+    box-shadow:
+        0 15px 45px rgba(67, 21, 35, 0.13),
+        0 0 0 6px rgba(185, 154, 104, 0.08);
+
+    overflow: hidden;
+}
+
+/* Video */
+#wishes video.wedding-video {
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: none !important;
+    max-height: none !important;
+
+    object-fit: cover;
+
+    background: #1c1015;
+
+    border-radius: 14px;
+}
+
+/* Caption */
+#wishes .video-caption {
+    margin-top: 25px !important;
+    color: var(--gold-dark);
+}
+
+#wishes .video-caption p {
+    font-family: "Playfair Display", serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    margin-top: 8px;
+}
+
+#wishes .video-caption small {
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+}
+
+#wishes .video-ornament {
+    color: var(--champagne);
+    font-size: 1.5rem;
+}
+
+/* Desktop */
+@media (min-width: 992px) {
+    #wishes .wedding-video-wrapper {
+        width: 320px !important;
+        height: 568px !important;
+    }
+}
+
+/* Tablet */
+@media (min-width: 576px) and (max-width: 991.98px) {
+    #wishes .wedding-video-wrapper {
+        width: 300px !important;
+        height: 533px !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 575.98px) {
+    #wishes .wedding-video-wrapper {
+        width: 280px !important;
+        height: 498px !important;
+
+        max-width: 85vw;
+
+        padding: 6px;
+        border-radius: 16px;
+    }
+
+    #wishes video.wedding-video {
+        border-radius: 11px;
+    }
+
+    #wishes .video-caption p {
+        font-size: 1.25rem;
+    }
+}
+
+
+
+
+
+
