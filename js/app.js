@@ -72,12 +72,15 @@ document.addEventListener("visibilitychange", () => {
 // NAMA PENERIMA UNDANGAN
 // ==========================================
 
-document.addEventListener("DOMContentLoaded", () => {
-
+function tampilkanNamaTamu() {
     const params = new URLSearchParams(window.location.search);
     const guest = params.get("to");
 
     const guestNameElement = document.getElementById("guestName");
+
+    console.log("URL:", window.location.href);
+    console.log("Nama tamu:", guest);
+    console.log("Elemen nama:", guestNameElement);
 
     if (guestNameElement) {
         guestNameElement.textContent =
@@ -85,8 +88,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 ? guest.trim()
                 : "Tamu Undangan";
     }
+}
 
-});
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", tampilkanNamaTamu);
+} else {
+    tampilkanNamaTamu();
+}
 
 
 // ==========================================
