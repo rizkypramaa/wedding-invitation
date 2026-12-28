@@ -1,135 +1,314 @@
-// Ubah tanggal ini sesuai tanggal dan zona waktu acara.
-const WEDDING_DATE = "2027-01-05T08:00:00+07:00";
-const opening = document.getElementById("opening");
-const music = document.getElementById("weddingMusic");
-const musicToggle = document.getElementById("musicToggle");
-let playing = false;
-
-document.getElementById("openInvitation").addEventListener("click", async () => {
-  opening.classList.add("d-none");
-  document.getElementById("mainContent").classList.remove("d-none");
-  document.getElementById("mainNav").classList.remove("d-none");
-  musicToggle.classList.remove("d-none");
-  try { await music.play(); playing = true; } catch (e) { playing = false; }
-  updateMusicButton();
-});
-function updateMusicButton() {
-  musicToggle.classList.toggle("is-paused", !playing);
-  musicToggle.innerHTML = playing ? '<i class="bi bi-pause-fill"></i>' : '<i class="bi bi-music-note-beamed"></i>';
-}
-musicToggle.addEventListener("click", async () => {
-  if (playing) { music.pause(); playing = false; }
-  else { try { await music.play(); playing = true; } catch (e) { alert("Periksa file musik wedding-song.mp3."); } }
-  updateMusicButton();
-});
-
-function updateCountdown() {
-  const distance = new Date(WEDDING_DATE).getTime() - Date.now();
-  const box = document.getElementById("countdown");
-  if (distance <= 0) { box.innerHTML = "<p class='mb-0'>Hari bahagia telah tiba. Terima kasih atas doa Anda!</p>"; return; }
-  let rest = distance;
-  const units = {days:86400000, hours:3600000, minutes:60000, seconds:1000};
-  for (const [id, size] of Object.entries(units)) {
-    const n = Math.floor(rest / size);
-    document.getElementById(id).textContent = String(n).padStart(2, "0");
-    rest -= n * size;
-  }
-}
-updateCountdown(); setInterval(updateCountdown, 1000);
-
-document.getElementById("copyAccount").addEventListener("click", async () => {
-  const number = document.getElementById("accountNumber").textContent.trim();
-  try {
-    await navigator.clipboard.writeText(number);
-    document.getElementById("copyAccount").innerHTML = '<i class="bi bi-check2 me-2"></i>Berhasil Disalin';
-  } catch (e) { window.prompt("Salin nomor rekening:", number); }
-});
-
-document.getElementById("galleryModal").addEventListener("show.bs.modal", event => {
-  document.getElementById("galleryModalImage").src = event.relatedTarget.getAttribute("data-image");
-});
-document.querySelectorAll("#navLinks .nav-link").forEach(link => link.addEventListener("click", () => {
-  const nav = document.getElementById("navLinks");
-  if (nav.classList.contains("show")) bootstrap.Collapse.getOrCreateInstance(nav).hide();
-}));
-
 
 // ==========================================
-// WEDDING VIDEO PLAYER
+// WEDDING INVITATION - MAIN JAVASCRIPT
 // ==========================================
 
-const weddingVideo = document.getElementById("weddingVideo");
+document.addEventListener("DOMContentLoaded", () => {
 
-// Pause video ketika halaman tidak aktif
-document.addEventListener("visibilitychange", () => {
-    if (document.hidden && weddingVideo) {
-        weddingVideo.pause();
+    // ======================================
+    // 1. WEDDING DATE
+    // ======================================
+
+    const WEDDING_DATE = "2027-01-05T08:00:00+07:00";
+
+
+    // ======================================
+    // 2. ELEMENT REFERENCES
+    // ======================================
+
+    const opening = document.getElementById("opening");
+    const openInvitation = document.getElementById("openInvitation");
+
+    const mainContent = document.getElementById("mainContent");
+    const mainNav = document.getElementById("mainNav");
+
+    const music = document.getElementById("weddingMusic");
+    const musicToggle = document.getElementById("musicToggle");
+
+    const weddingVideo = document.getElementById("weddingVideo");
+
+    let playing = false;
+
+
+    // ======================================
+    // 3. NAMA PENERIMA UNDANGAN
+    // ======================================
+
+    function tampilkanNamaTamu() {
+
+        const params = new URLSearchParams(window.location.search);
+        const guest = params.get("to");
+
+        const guestNameElement = document.getElementById("guestName");
+
+        if (guestNameElement) {
+
+            const namaTamu = guest ? guest.trim() : "";
+
+            guestNameElement.textContent =
+                namaTamu !== ""
+                    ? namaTamu
+                    : "Tamu Undangan";
+
+        }
+
     }
-});
 
-
-// ==========================================
-// NAMA PENERIMA UNDANGAN
-// ==========================================
-
-function tampilkanNamaTamu() {
-    const params = new URLSearchParams(window.location.search);
-    const guest = params.get("to");
-
-    const guestNameElement = document.getElementById("guestName");
-
-    console.log("URL:", window.location.href);
-    console.log("Nama tamu:", guest);
-    console.log("Elemen nama:", guestNameElement);
-
-    if (guestNameElement) {
-        guestNameElement.textContent =
-            guest && guest.trim() !== ""
-                ? guest.trim()
-                : "Tamu Undangan";
-    }
-}
-
-if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", tampilkanNamaTamu);
-} else {
+    // Jalankan personalisasi nama
     tampilkanNamaTamu();
-}
 
 
-// ==========================================
-// COPY BANK ACCOUNT NUMBER
-// ==========================================
+    // ======================================
+    // 4. OPEN INVITATION
+    // ======================================
 
-document.querySelectorAll(".copyAccount").forEach(button => {
+    if (openInvitation) {
 
-    button.addEventListener("click", async () => {
+        openInvitation.addEventListener("click", async () => {
 
-        const card = button.closest(".gift-card");
-        const accountNumber = card.querySelector(".gift-number").textContent.trim();
+            if (opening) {
+                opening.classList.add("d-none");
+            }
 
-        try {
-            await navigator.clipboard.writeText(accountNumber);
+            if (mainContent) {
+                mainContent.classList.remove("d-none");
+            }
+
+            if (mainNav) {
+                mainNav.classList.remove("d-none");
+            }
+
+            if (musicToggle) {
+                musicToggle.classList.remove("d-none");
+            }
+
+            if (music) {
+
+                try {
+                    await music.play();
+                    playing = true;
+
+                } catch (error) {
+                    playing = false;
+                }
+
+            }
+
+            updateMusicButton();
+
+        });
+
+    }
+
+
+    // ======================================
+    // 5. MUSIC PLAYER
+    // ======================================
+
+    function updateMusicButton() {
+
+        if (!musicToggle) return;
+
+        musicToggle.classList.toggle("is-paused", !playing);
+
+        musicToggle.innerHTML = playing
+            ? '<i class="bi bi-pause-fill"></i>'
+            : '<i class="bi bi-music-note-beamed"></i>';
+
+    }
+
+
+    if (musicToggle && music) {
+
+        musicToggle.addEventListener("click", async () => {
+
+            if (playing) {
+
+                music.pause();
+                playing = false;
+
+            } else {
+
+                try {
+
+                    await music.play();
+                    playing = true;
+
+                } catch (error) {
+
+                    playing = false;
+                    alert("Periksa file musik wedding.");
+
+                }
+
+            }
+
+            updateMusicButton();
+
+        });
+
+    }
+
+
+    // ======================================
+    // 6. COUNTDOWN
+    // ======================================
+
+    function updateCountdown() {
+
+        const distance =
+            new Date(WEDDING_DATE).getTime() - Date.now();
+
+        const countdownBox = document.getElementById("countdown");
+
+        if (!countdownBox) return;
+
+        if (distance <= 0) {
+
+            countdownBox.innerHTML =
+                "<p class='mb-0'>Hari bahagia telah tiba. Terima kasih atas doa Anda!</p>";
+
+            return;
+
+        }
+
+        let rest = distance;
+
+        const units = {
+            days: 86400000,
+            hours: 3600000,
+            minutes: 60000,
+            seconds: 1000
+        };
+
+        for (const [id, size] of Object.entries(units)) {
+
+            const element = document.getElementById(id);
+
+            const number = Math.floor(rest / size);
+
+            if (element) {
+                element.textContent = String(number).padStart(2, "0");
+            }
+
+            rest -= number * size;
+
+        }
+
+    }
+
+    updateCountdown();
+
+    setInterval(updateCountdown, 1000);
+
+
+    // ======================================
+    // 7. COPY BANK ACCOUNT
+    // ======================================
+
+    document.querySelectorAll(".copyAccount").forEach(button => {
+
+        button.addEventListener("click", async () => {
+
+            const card = button.closest(".gift-card");
+
+            if (!card) return;
+
+            const numberElement = card.querySelector(".gift-number");
+
+            if (!numberElement) return;
+
+            const accountNumber = numberElement.textContent.trim();
 
             const originalText = button.innerHTML;
 
-            button.innerHTML =
-                '<i class="bi bi-check2 me-2"></i>Berhasil Disalin';
+            try {
+
+                await navigator.clipboard.writeText(accountNumber);
+
+                button.innerHTML =
+                    '<i class="bi bi-check2 me-2"></i>Berhasil Disalin';
+
+            } catch (error) {
+
+                window.prompt("Salin nomor rekening:", accountNumber);
+
+            }
 
             setTimeout(() => {
                 button.innerHTML = originalText;
             }, 2000);
 
-        } catch (error) {
-            alert("Gagal menyalin nomor rekening.");
+        });
+
+    });
+
+
+    // ======================================
+    // 8. GALLERY MODAL
+    // ======================================
+
+    const galleryModal = document.getElementById("galleryModal");
+
+    if (galleryModal) {
+
+        galleryModal.addEventListener("show.bs.modal", event => {
+
+            const image = document.getElementById("galleryModalImage");
+
+            const trigger = event.relatedTarget;
+
+            if (image && trigger) {
+
+                image.src = trigger.getAttribute("data-image");
+
+            }
+
+        });
+
+    }
+
+
+    // ======================================
+    // 9. NAVIGATION MOBILE
+    // ======================================
+
+    document.querySelectorAll("#navLinks .nav-link").forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            const nav = document.getElementById("navLinks");
+
+            if (
+                nav &&
+                nav.classList.contains("show") &&
+                typeof bootstrap !== "undefined"
+            ) {
+
+                bootstrap.Collapse
+                    .getOrCreateInstance(nav)
+                    .hide();
+
+            }
+
+        });
+
+    });
+
+
+    // ======================================
+    // 10. WEDDING VIDEO PLAYER
+    // ======================================
+
+    document.addEventListener("visibilitychange", () => {
+
+        if (document.hidden && weddingVideo) {
+
+            weddingVideo.pause();
+
         }
 
     });
 
+
 });
-
-
-
-
-
-
