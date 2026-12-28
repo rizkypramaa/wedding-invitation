@@ -59,8 +59,17 @@ h1,
 h2,
 h3,
 .section-title,
+
 .person-name {
     font-family: "Playfair Display", serif;
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+@media (max-width: 576px) {
+    .person-name {
+        font-size: 1.5rem !important;
+    }
 }
 
 /* Eyebrow Text */
@@ -453,12 +462,6 @@ h3,
     object-fit: cover;
 
     border-radius: 145px 145px 5px 5px;
-}
-
-/* Couple Name */
-.person-name {
-    font-size: 2rem;
-    margin-bottom: 8px;
 }
 
 /* Parents Information */
@@ -881,11 +884,6 @@ h3,
     /* Countdown */
     .countdown-wrap {
         padding: 18px 10px;
-    }
-
-    /* Couple */
-    .person-name {
-        font-size: 1.8rem;
     }
 
     /* Wishes */
@@ -2022,6 +2020,107 @@ h3,
         font-size: 1.25rem;
     }
 }
+
+
+/* ======================================
+   AYAT SUCI PERNIKAHAN
+======================================= */
+
+.wedding-verse-section {
+    padding-top: 100px;
+    padding-bottom: 100px;
+    position: relative;
+}
+
+.verse-divider {
+    color: var(--gold-dark);
+    font-size: 2rem;
+    margin: 15px auto 30px;
+}
+
+.quran-verse {
+    max-width: 900px;
+    margin: 35px auto;
+}
+
+.arabic-verse {
+    font-family: "Amiri", "Times New Roman", serif;
+    font-size: 2.7rem;
+    line-height: 2.1;
+    color: var(--gold-dark);
+    text-align: center;
+}
+
+.verse-translation {
+    max-width: 750px;
+    margin: 35px auto;
+}
+
+.verse-translation p {
+    font-family: "Playfair Display", serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    line-height: 1.8;
+    color: var(--ink);
+}
+
+.verse-reference {
+    font-family: "Playfair Display", serif;
+    font-size: 1.6rem;
+    letter-spacing: 3px;
+    color: var(--gold-dark);
+    margin-top: 25px;
+}
+
+.verse-closing {
+    max-width: 650px;
+    margin: 65px auto 0;
+}
+
+.closing-ornament {
+    font-size: 3rem;
+    color: var(--gold-dark);
+    margin-bottom: 15px;
+}
+
+.verse-closing p {
+    font-family: "Playfair Display", serif;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--ink);
+}
+
+/* Tampilan Mobile */
+@media (max-width: 576px) {
+
+    .wedding-verse-section {
+        padding-top: 65px;
+        padding-bottom: 65px;
+    }
+
+    .arabic-verse {
+        font-size: 1.65rem;
+        line-height: 2;
+    }
+
+    .verse-translation p {
+        font-size: 0.95rem;
+    }
+
+    .verse-reference {
+        font-size: 1.2rem;
+        letter-spacing: 2px;
+    }
+
+    .verse-closing {
+        margin-top: 45px;
+    }
+
+    .verse-closing p {
+        font-size: 0.85rem;
+    }
+}
+
 
 
 
